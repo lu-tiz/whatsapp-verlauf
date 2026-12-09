@@ -33,11 +33,49 @@ bleibt deine Kopie in dieser App erhalten.
   „Diese Nachricht wurde gelöscht“ gemeldet. Die Zuordnung ist eine Vermutung
   (gleicher Zeitstempel, sonst letzte Nachricht dieses Absenders).
 
+## Bearbeitete Nachrichten
+
+Aktualisiert WhatsApp die Benachrichtigung einer Nachricht, weil sie bearbeitet wurde
+(gleicher Absender, gleicher Zeitstempel, neuer Text), zeigt WA-Archiv sie mit „✎ bearbeitet“,
+dem aktuellen Text („Jetzt:“) und den früheren Fassungen („Vorher:“, „Davor:“). Die Suche
+findet auch Text aus früheren Fassungen.
+
+- Das klappt nur, solange die Benachrichtigung der Nachricht noch angezeigt wird und WhatsApp
+  sie bei einer Bearbeitung neu aufbaut. Wurde sie schon weggewischt oder ist der Chat offen,
+  merkt die App von der Bearbeitung nichts.
+- Nicht auf einem echten Gerät getestet; ob WhatsApp bei Bearbeitungen die Benachrichtigung
+  wirklich aktualisiert, hängt von der WhatsApp-Version ab.
+
+## Bilder
+
+Die App kopiert Bilder, die WhatsApp auf dein Handy lädt (Ordner „WhatsApp Images“, nicht „Sent“),
+in ihren privaten Speicher. Zu sehen unter **Gespeicherte Bilder anzeigen** (antippen = groß,
+lange drücken = aus dem Archiv löschen).
+
+- Beim ersten Start fragt die App nach dem Bildzugriff. Wähle **Alle zulassen**
+  (nicht „Ausgewählte Fotos“), sonst sieht die App die WhatsApp-Bilder nicht.
+- Gesichert werden nur Bilder, die nach der Einrichtung neu hinzukommen und tatsächlich
+  heruntergeladen wurden. Ist in WhatsApp der automatische Download für Fotos aus
+  (*Einstellungen → Speicher und Daten → Automatischer Download*), gibt es erst eine Datei,
+  wenn du das Bild öffnest.
+- In WhatsApp muss **Medien-Sichtbarkeit** an sein (*Einstellungen → Chats → Medien-Sichtbarkeit*),
+  sonst erscheinen die Bilder nicht in der Galerie und die App findet sie nicht.
+- Einmal-Ansicht-Bilder, Videos, Sprachnachrichten und Dokumente werden nicht gesichert.
+- Die Bilder sind nicht einem Chat zugeordnet, sondern nur nach Uhrzeit sortiert.
+
+## Update einspielen
+
+Die App wird mit einer festen Signatur gebaut (`app/debug.keystore`). Neue Versionen lassen sich
+dadurch einfach über die installierte App drüberinstallieren, ohne dass gespeicherte Daten verloren gehen.
+Hinweis: Eine Version, die noch mit einer zufälligen Signatur gebaut wurde, muss vor dem Umstieg
+**einmalig deinstalliert** werden.
+
 ## Grenzen
 
 - Gespeichert wird nur, was als Benachrichtigung ankam und nicht verschwand, bevor die App es
   lesen konnte. Ist der Chat gerade offen, gibt es meist keine Benachrichtigung.
-- Nur Text. Bilder, Sprachnachrichten, Videos und Dokumente werden nicht gesichert.
+- Nachrichten werden nur als Text gesichert (Bilder siehe oben); Sprachnachrichten, Videos
+  und Dokumente nicht.
 - Nachrichten, die vor der Installation gelöscht wurden, gibt es nicht.
 - Die Daten liegen nur in der App-Datenbank auf dem Gerät (`allowBackup=false`, kein Cloud-Backup).
   Wird die App deinstalliert, sind sie weg.

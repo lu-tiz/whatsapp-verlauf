@@ -18,6 +18,22 @@ data class Row(
     val tag: String = ""
 )
 
+/** Text der Nachricht; bei bearbeiteten Nachrichten mit den früheren Fassungen darunter. */
+fun Msg.displayText(): String {
+    if (history.isEmpty()) return text
+    val sb = StringBuilder("Jetzt: ").append(text)
+    history.asReversed().forEachIndexed { i, old ->
+        sb.append("\n").append(if (i == 0) "Vorher: " else "Davor: ").append(old)
+    }
+    return sb.toString()
+}
+
+/** Hinweise hinter dem Absendernamen. */
+fun Msg.titleSuffix(): String = buildString {
+    if (history.isNotEmpty()) append("  ✎ bearbeitet")
+    if (deleted) append("  ⚠ vermutlich gelöscht")
+}
+
 fun formatTime(t: Long): String =
     SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault()).format(Date(t))
 

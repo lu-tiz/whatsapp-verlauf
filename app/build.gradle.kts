@@ -15,6 +15,17 @@ android {
         versionName = "1.0"
     }
 
+    // Feste Signatur, damit neue Versionen die installierte App ohne Deinstallation ersetzen
+    // (und die gespeicherten Daten erhalten bleiben).
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false

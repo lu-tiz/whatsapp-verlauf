@@ -19,8 +19,8 @@ class ChatActivity : Activity() {
 
         val rows = MessageDb.get(this).messages(chat).map {
             Row(
-                line1 = it.sender + if (it.deleted) "  ⚠ vermutlich gelöscht" else "",
-                line2 = it.text,
+                line1 = it.sender + it.titleSuffix(),
+                line2 = it.displayText(),
                 line3 = formatTime(it.time),
                 warn = it.deleted
             )
